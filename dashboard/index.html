@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>INGRESOS AI — Panel de control</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">₿</span> INGRESOS <b>AI</b></div>
+    <nav id="tabs" role="tablist">
+      <button data-tab="panel" class="active">Panel</button>
+      <button data-tab="oportunidades">Oportunidades</button>
+      <button data-tab="trabajos">Trabajos</button>
+      <button data-tab="estadisticas">Estadísticas</button>
+      <button data-tab="alertas">Alertas <span id="badge-alertas" class="badge"></span></button>
+    </nav>
+  </header>
+
+  <div id="banner-demo" class="banner" hidden>⚠️ DATOS FICTICIOS DE DEMOSTRACIÓN — no son ingresos reales.</div>
+
+  <section id="login" class="card login" hidden>
+    <h2>Panel protegido</h2>
+    <p>Los datos están cifrados. Escribe la contraseña del panel (la que guardaste como secreto <code>DASHBOARD_PASSWORD</code>).</p>
+    <form id="form-login">
+      <input id="pwd" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+      <button type="submit">Abrir</button>
+    </form>
+    <p id="login-error" class="error" hidden>Contraseña incorrecta.</p>
+  </section>
+
+  <main id="app" hidden>
+    <!-- PANEL PRINCIPAL -->
+    <section id="tab-panel" class="tab active">
+      <div class="grid kpis">
+        <div class="card kpi"><span>Hoy (cobrado)</span><strong id="k-dia">—</strong><small id="k-dia-est"></small></div>
+        <div class="card kpi"><span>Semana (cobrado)</span><strong id="k-sem">—</strong><small id="k-sem-est"></small></div>
+        <div class="card kpi"><span>Mes (cobrado)</span><strong id="k-mes">—</strong><small id="k-mes-est"></small></div>
+        <div class="card kpi"><span>Pendiente de cobro</span><strong id="k-pend">—</strong><small>estimado, aún no cobrado</small></div>
+      </div>
+      <div class="card">
+        <h3>Meta diaria: <span id="meta-dia">$500</span> MXN</h3>
+        <div class="progress"><div id="bar-dia"></div></div>
+        <p id="txt-dia" class="muted"></p>
+        <div class="grid two">
+          <div><h4>Semana</h4><div class="progress small"><div id="bar-sem"></div></div><p id="txt-sem" class="muted"></p></div>
+          <div><h4>Mes</h4><div class="progress small"><div id="bar-mes"></div></div><p id="txt-mes" class="muted"></p></div>
+        </div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>Mejores oportunidades</h3><ol id="top-opps" class="list"></ol></div>
+        <div class="card"><h3>Requiere tu autorización</h3><ul id="pend-autorizacion" class="list"></ul></div>
+      </div>
+    </section>
+
+    <!-- OPORTUNIDADES -->
+    <section id="tab-oportunidades" class="tab">
+      <div class="card">
+        <div class="toolbar">
+          <h3>Plataformas evaluadas</h3>
+          <select id="f-prioridad"><option value="">Todas las prioridades</option><option>alta</option><option>media</option><option>baja</option><option value="pendiente_autorizacion">pendiente de autorización</option><option>bloqueada</option></select>
+        </div>
+        <div class="table-wrap"><table id="t-opps"><thead><tr><th>Plataforma</th><th>Puntos</th><th>Prioridad</th><th>MXN/h estimado</th><th>Edad</th><th>Pago</th><th>Riesgos</th></tr></thead><tbody></tbody></table></div>
+        <p class="muted">Las remuneraciones son <b>estimaciones anunciadas</b>, no ganancias comprobadas. La puntuación se ajusta sola cuando registras ingresos reales.</p>
+      </div>
+      <div class="card">
+        <h3>Trabajos y proyectos encontrados (fuentes públicas)</h3>
+        <div class="table-wrap"><table id="t-leads"><thead><tr><th>Aviso</th><th>Servicio</th><th>Puntos</th><th>Cotización</th><th>Estado</th><th>Fuente</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TRABAJOS -->
+    <section id="tab-trabajos" class="tab">
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section id="tab-estadisticas" class="tab">
+      <div class="card"><h3>Evolución de ingresos (30 días)</h3><div id="chart-serie" class="chart"></div>
+        <p class="legend"><span class="sw real"></span> Cobrado real <span class="sw est"></span> Estimado</p></div>
+      <div class="grid two">
+        <div class="card"><h3>Ganancia por hora por actividad (real)</h3><div id="chart-actividad" class="chart"></div></div>
+        <div class="card"><h3>Estimado vs. real por plataforma</h3><div class="table-wrap"><table id="t-plat"><thead><tr><th>Plataforma</th><th>Estimado</th><th>Real</th><th>MXN/h</th></tr></thead><tbody></tbody></table></div></div>
+      </div>
+      <div class="card"><h3>Encuestas y microtareas: ¿valen la pena?</h3><ul id="recs-encuestas" class="list"></ul>
+        <p class="kpi-inline">Promedio real: <b id="prom-hora">—</b> MXN/h</p></div>
+    </section>
+
+    <!-- ALERTAS -->
+    <section id="tab-alertas" class="tab">
+      <div class="card"><h3>Alertas</h3><ul id="lista-alertas" class="alerts"></ul></div>
+      <div class="card"><h3>Últimas ejecuciones en la nube</h3><div class="table-wrap"><table id="t-runs"><thead><tr><th>Fecha</th><th>Módulo</th><th>Resultado</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+    <footer class="muted">Actualizado: <span id="generado">—</span> · INGRESOS AI trabaja hacia la meta, no la garantiza. Nada se envía en tu nombre sin tu autorización.</footer>
+  </main>
+
+  <script src="../components/charts.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
